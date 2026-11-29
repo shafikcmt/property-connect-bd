@@ -1,5 +1,5 @@
 @php $s = app(\App\Services\SettingsService::class); $wa = \App\Support\Phone::whatsapp($s->get('contact.whatsapp')); @endphp
-<x-layouts.app title="Contact us" description="Get in touch with Property Connect BD for buying, selling, renting or developer partnerships." :breadcrumbs="[['Home', route('home')], ['Contact', null]]"
+<x-layouts.app title="Contact us" description="Get in touch with Ghorbari for buying, selling, renting or developer partnerships." :breadcrumbs="[['Home', route('home')], ['Contact', null]]"
     :schema="[['@context' => 'https://schema.org', '@type' => 'ContactPage', 'name' => 'Contact', 'url' => route('contact')]]">
     <x-page-hero eyebrow="Contact" title="We would love to hear from you" sub="Tell us what you need and we will get back to you." />
     <div class="container-x grid gap-10 py-14 lg:grid-cols-[1fr_1.2fr]">

@@ -19,6 +19,6 @@
             @foreach ($labels as $key => $l)@if (($projects[$key] ?? collect())->isNotEmpty())<section class="mt-12"><h2 class="font-display text-2xl font-semibold">{{ __($l) }}</h2><div class="mt-5 grid gap-6 md:grid-cols-2">@foreach ($projects[$key] as $i => $p)<x-project-card :project="$p" :i="$i" />@endforeach</div></section>@endif @endforeach
             @if ($projects->isEmpty())<p class="mt-10 rounded-card bg-warm-50 p-6 text-warm-700">{{ __('No published projects yet.') }}</p>@endif
         </div>
-        <aside class="lg:sticky lg:top-24 lg:self-start"><x-inquiry-form :developer="$developer" title="Contact via Property Connect BD" cta="Send inquiry" /></aside>
+        <aside class="lg:sticky lg:top-24 lg:self-start"><x-inquiry-form :developer="$developer" title="Contact via Ghorbari" cta="Send inquiry" /></aside>
     </div>
 </x-layouts.app>

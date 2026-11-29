@@ -1,5 +1,5 @@
 @php $site = app(\App\Services\SettingsService::class)->get('general.site_name'); @endphp
-<x-layouts.app title="About us" description="Property Connect BD is an independent real estate marketing and sales platform connecting buyers, owners and developers." :breadcrumbs="[['Home', route('home')], ['About', null]]">
+<x-layouts.app title="About us" description="Ghorbari is an independent real estate marketing and sales platform connecting buyers, owners and developers." :breadcrumbs="[['Home', route('home')], ['About', null]]">
     <x-page-hero eyebrow="About us" title="Connecting properties, people & opportunities" sub="We are an independent real estate marketing and sales platform built around transparency and service." />
     <div class="container-x grid gap-12 py-16 lg:grid-cols-[1.2fr_1fr]">
         <div class="prose-pc text-lg"><h2>{{ __('Who we are') }}</h2><p>{{ $site }} {{ __('helps people find property they can trust. We bring together verified listings, partner developers and a team that supports you from your first search to your site visit and beyond.') }}</p>

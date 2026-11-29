@@ -21,7 +21,7 @@ class MailTest extends Command
         $this->line('Mailer: '.config('mail.default').' · From: '.config('mail.from.address'));
 
         try {
-            Mail::raw('This is a test message from Property Connect BD. If you can read it, outgoing email works.', fn ($m) => $m->to($to)->subject('Property Connect BD test email'));
+            Mail::raw('This is a test message from Ghorbari. If you can read it, outgoing email works.', fn ($m) => $m->to($to)->subject('Ghorbari test email'));
         } catch (Throwable $e) {
             $this->components->error('Sending failed: '.$e->getMessage());
 

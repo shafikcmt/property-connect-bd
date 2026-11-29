@@ -98,7 +98,7 @@ class ProjectResource extends Resource
                 ]),
                 Tab::make('Landing page')->icon('heroicon-o-window')->schema([
                     Toggle::make('branded_landing')->label('Show as a branded landing page')
-                        ->helperText('Uses the developer\'s logo, name and brand colour. Needs a published developer with a logo and the developer\'s written permission. The page always says "Marketed by Property Connect BD".'),
+                        ->helperText('Uses the developer\'s logo, name and brand colour. Needs a published developer with a logo and the developer\'s written permission. The page always says "Marketed by Ghorbari".'),
                 ]),
                 Tab::make('Amenities & media')->icon('heroicon-o-sparkles')->schema([
                     CheckboxList::make('amenities')->relationship('amenities', 'name')->columns(3)->searchable(),

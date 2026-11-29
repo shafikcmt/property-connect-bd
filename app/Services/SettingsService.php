@@ -17,7 +17,7 @@ class SettingsService
 
     /** Keys the admin settings page manages: key => [default, is_public]. */
     public const DEFINITIONS = [
-        'general.site_name' => ['Property Connect BD', true],
+        'general.site_name' => ['Ghorbari', true],
         'general.tagline' => ['Connecting Properties, People & Opportunities', true],
         'contact.phone' => [null, true],
         'contact.whatsapp' => [null, true],

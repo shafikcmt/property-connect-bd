@@ -14,7 +14,7 @@ use Spatie\Permission\Models\Role;
 it('returns defaults, stores and caches settings', function () {
     $s = app(SettingsService::class);
 
-    expect($s->get('general.site_name'))->toBe('Property Connect BD')
+    expect($s->get('general.site_name'))->toBe('Ghorbari')
         ->and($s->get('contact.whatsapp'))->toBeNull();
 
     $s->set('contact.whatsapp', '+8801700000000');
@@ -28,7 +28,7 @@ it('lets Admin save settings and audits changed keys without values', function (
     $this->actingAs(userWithRole(RoleName::Admin));
 
     Livewire::test(ManageSettings::class)
-        ->fillForm(['contact__phone' => '+8801711111111', 'general__site_name' => 'Property Connect BD', 'general__tagline' => 'x', 'leads__sla_minutes' => 30])
+        ->fillForm(['contact__phone' => '+8801711111111', 'general__site_name' => 'Ghorbari', 'general__tagline' => 'x', 'leads__sla_minutes' => 30])
         ->call('save')
         ->assertHasNoFormErrors();
 

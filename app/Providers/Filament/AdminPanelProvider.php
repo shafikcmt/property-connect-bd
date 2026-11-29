@@ -30,7 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandName('Property Connect BD')
+            ->brandName('Ghorbari')
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->navigationGroups(['Listings', 'Catalog', 'Inquiries', 'Content', 'System'])
             ->profile(isSimple: false)

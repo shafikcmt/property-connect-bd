@@ -6,7 +6,7 @@
     <div class="container-x flex h-16 items-center justify-between gap-3 sm:gap-6">
         <a href="{{ route('home') }}" class="flex items-center gap-2 whitespace-nowrap" aria-label="{{ config('app.name') }}">
             <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-gold-500"><x-ic name="building" class="h-5 w-5" /></span>
-            <span class="font-display text-[15px] font-semibold text-navy-900 sm:text-lg" lang="en">Property Connect <span class="text-brand-600">BD</span></span>
+            <span class="font-display text-[15px] font-semibold text-navy-900 sm:text-lg" lang="en">Ghor<span class="text-brand-600">bari</span></span>
         </a>
 
         <nav aria-label="{{ __('Primary') }}" class="hidden xl:block">
