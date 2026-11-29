@@ -227,3 +227,11 @@ it('renders flats and construction screens for the owner and hides them from sal
     $this->actingAs(erpUser(RoleName::DeveloperSales, $owner->developer));
     Livewire::test(ListFlatAllocations::class)->assertActionHidden('allocate');
 });
+
+it('shows the normal menu on the profile page so a new user can find the dashboard', function () {
+    $this->seed(RolesAndPermissionsSeeder::class);
+    $owner = erpUser(RoleName::DeveloperOwner);
+
+    // Not yet enrolled in 2FA: the profile page is the only place they may go, so it must offer the way around.
+    $this->actingAs($owner)->get('/erp/profile')->assertOk()->assertSee('Dashboard')->assertSee('fi-sidebar', false);
+});

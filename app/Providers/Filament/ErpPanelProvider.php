@@ -32,7 +32,7 @@ class ErpPanelProvider extends PanelProvider
             ->brandName(fn (): string => auth()->user()?->developer?->name ?? 'Developer ERP')
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->navigationGroups(['Projects', 'Sales', 'Money'])
-            ->profile()
+            ->profile(isSimple: false)
             ->multiFactorAuthentication(AppAuthentication::make()->recoverable())
             ->colors(['primary' => Color::hex('#0E8F6E'), 'gray' => Color::Slate])
             ->databaseNotifications()

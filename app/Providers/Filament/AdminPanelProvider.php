@@ -33,7 +33,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('Property Connect BD')
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->navigationGroups(['Listings', 'Catalog', 'Inquiries', 'Content', 'System'])
-            ->profile()
+            ->profile(isSimple: false)
             ->multiFactorAuthentication(AppAuthentication::make()->recoverable())
             ->colors([
                 'primary' => Color::hex('#0E8F6E'),
