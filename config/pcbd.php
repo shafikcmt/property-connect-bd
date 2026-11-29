@@ -19,7 +19,7 @@ return [
     // Keep search engines out (robots.txt, meta robots and X-Robots-Tag) until the owner is ready to launch.
     'noindex' => env('PCBD_NOINDEX', false),
 
-    'admin_mfa_required' => env('PCBD_ADMIN_MFA_REQUIRED', true),
+    'admin_mfa_required' => env('PCBD_ADMIN_MFA_REQUIRED', false),
 
     // Lead first-response target in minutes (used from Phase 5).
     'lead_sla_minutes' => 30,

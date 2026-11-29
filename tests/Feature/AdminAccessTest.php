@@ -30,3 +30,14 @@ it('forces admins to set up two-factor authentication when required', function (
     $this->actingAs(userWithRole(RoleName::Admin))->get('/admin')->assertRedirect();
     $this->actingAs(userWithRole(RoleName::ContentManager))->get('/admin')->assertOk();
 });
+
+it('does not block un-enrolled admins in the default soft mode but reminds them once', function () {
+    config(['pcbd.admin_mfa_required' => false]);
+    $admin = userWithRole(RoleName::Admin);
+
+    $this->actingAs($admin)->get('/admin')->assertOk();
+    expect(session('mfa_reminded'))->toBeTrue();      // the reminder was queued for the notification bell
+    $this->get('/admin/users')->assertOk();            // and it never blocks navigation
+
+    expect(userWithRole(RoleName::ContentManager)->shouldUseMfa())->toBeFalse()->and($admin->shouldUseMfa())->toBeTrue(); // only privileged roles are nagged
+});

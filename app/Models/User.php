@@ -65,9 +65,16 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
         return $this->belongsTo(Developer::class);
     }
 
+    /** Roles that handle sensitive data or money should use 2FA. */
+    public function shouldUseMfa(): bool
+    {
+        return $this->hasAnyRole(RoleName::mfaRequiredRoles());
+    }
+
+    /** True only when the owner has switched on blocking (PCBD_ADMIN_MFA_REQUIRED); otherwise 2FA is a reminder (ADR-0020). */
     public function requiresMfa(): bool
     {
-        return (bool) config('pcbd.admin_mfa_required') && $this->hasAnyRole(RoleName::mfaRequiredRoles());
+        return (bool) config('pcbd.admin_mfa_required') && $this->shouldUseMfa();
     }
 
     public function getAppAuthenticationSecret(): ?string

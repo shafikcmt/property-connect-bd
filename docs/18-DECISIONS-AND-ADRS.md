@@ -101,3 +101,7 @@ Format: ID · Date · Status (Accepted / Proposed / Superseded) · Context · De
 - **Alternatives:** same `/admin` panel with role filtering (too easy to leak platform data); separate application (duplicates auth, deploys and data).
 - **Consequences:** more tables and tests; the platform Super Admin can technically read everything (must be stated in the agreement with the developer); email-based invitations need SMTP, so admins create accounts and mark emails verified until then.
 
+### ADR-0020 — 2FA becomes a reminder by default (relaxes ADR-0008 and the mandatory part of ADR-0019)
+- **Context:** Hard enforcement redirected every un-enrolled privileged user to the profile page. The owner turned 2FA off to get unstuck and could not reach any other page, so enforcement was working against the people it protects.
+- **Decision:** `PCBD_ADMIN_MFA_REQUIRED` now defaults to **false**. When false, super admins, admins and developer owners/accountants may use their panel without 2FA and see a one-time (per sign-in) reminder with a link to set it up. When true, the previous blocking behaviour applies unchanged. `pcbd:preflight` reports it as a warning, not a failure.
+- **Consequences:** Faster onboarding, weaker default security. Accounts that can see buyer data or move money should still enrol; the owner can switch blocking back on at any time (no code change).
