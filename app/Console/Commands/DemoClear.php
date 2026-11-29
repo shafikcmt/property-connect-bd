@@ -9,8 +9,10 @@ use App\Models\Developer;
 use App\Models\Location;
 use App\Models\Media;
 use App\Models\Project;
+use App\Models\ProjectShare;
 use App\Models\Property;
 use App\Models\SlugHistory;
+use App\Models\User;
 use App\Models\Verification;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
@@ -37,6 +39,20 @@ class DemoClear extends Command
             $properties = Property::withTrashed()->whereIn('id', $demoIds(Property::class))->get();
             $projects = Project::withTrashed()->whereIn('id', $demoIds(Project::class))->get();
             $developers = Developer::withTrashed()->where(fn ($q) => $q->whereIn('id', $demoIds(Developer::class))->orWhere('name', 'like', 'Demo %'))->get();
+            // A demo project that already has ERP shares is real work in progress: leave it (the database would refuse to delete it anyway).
+            $projects = $projects->reject(function (Project $p) {
+                $has = ProjectShare::withoutGlobalScopes()->where('project_id', $p->id)->exists();
+                $has && $this->components->warn("Kept project \"{$p->name}\": it has ERP shares.");
+
+                return $has;
+            });
+            // A developer that someone is really using is never demo content: it has a non-demo project or ERP data or staff
+            // accounts (e.g. a demo company renamed to a real one). Only its demo artwork is cleared.
+            $keptDevelopers = $developers->filter(fn (Developer $d) => $this->isInUse($d, $projects->pluck('id')->all()));
+            foreach ($keptDevelopers as $d) {
+                $this->components->warn("Kept developer \"{$d->name}\": it is in use. Remove its demo logo by hand if needed.");
+            }
+            $developers = $developers->reject(fn (Developer $d) => $keptDevelopers->contains('id', $d->id));
             $posts = BlogPost::withTrashed()->whereIn('id', $demoIds(BlogPost::class))->get();
 
             // Children first: properties and projects reference developers/locations with RESTRICT.
@@ -62,5 +78,13 @@ class DemoClear extends Command
         $this->components->info('Demo content removed.');
 
         return self::SUCCESS;
+    }
+
+    /** @param list<int> $demoProjectIds */
+    private function isInUse(Developer $developer, array $demoProjectIds): bool
+    {
+        return Project::withTrashed()->where('developer_id', $developer->id)->whereNotIn('id', $demoProjectIds)->exists()
+            || User::query()->where('developer_id', $developer->id)->exists()
+            || ProjectShare::withoutGlobalScopes()->where('developer_id', $developer->id)->exists();
     }
 }

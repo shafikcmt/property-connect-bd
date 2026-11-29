@@ -89,6 +89,22 @@ it('removes demo content with pcbd:demo-clear and leaves real records alone', fu
         ->and(Location::where('name', 'Bangladesh')->exists())->toBeTrue();
 });
 
+it('keeps a renamed demo developer that real people now use, and its real project', function () {
+    $this->seed(ReferenceDataSeeder::class);
+    $this->seed(DemoSeeder::class);
+    $dev = Developer::where('name', 'like', 'Demo %')->firstOrFail();
+    $dev->forceFill(['name' => 'Dubai Homes Ltd'])->save();            // still has its demo logo
+    $real = Project::factory()->create(['developer_id' => $dev->id, 'name' => 'Kanchan Skyline']);
+    $demoProjectsBefore = Project::where('id', '!=', $real->id)->count();
+
+    $this->artisan('pcbd:demo-clear', ['--force' => true])->assertSuccessful();
+
+    expect(Developer::where('name', 'Dubai Homes Ltd')->exists())->toBeTrue()
+        ->and(Project::where('name', 'Kanchan Skyline')->exists())->toBeTrue()
+        ->and(Project::count())->toBe(1)
+        ->and($demoProjectsBefore)->toBeGreaterThan(0);
+});
+
 it('asks search engines to stay away while PCBD_NOINDEX is on', function () {
     config(['pcbd.noindex' => true]);
 

@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\CreateManualLead;
 use App\Enums\LeadActivityType;
 use App\Enums\LeadStatus;
 use App\Enums\RoleName;
@@ -10,6 +11,7 @@ use App\Filament\Resources\Leads\RelationManagers\FollowUpsRelationManager;
 use App\Filament\Widgets\OverviewStats;
 use App\Models\AuditLog;
 use App\Models\Lead;
+use App\Models\Project;
 use App\Models\Property;
 use App\Services\LeadRuleViolation;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -224,4 +226,36 @@ it('keeps priority inside the allowed set at the database level and seeds the ne
 
     $this->seed(RolesAndPermissionsSeeder::class);
     expect(agent()->can('leads.work'))->toBeTrue()->and(agent()->can('leads.manage'))->toBeFalse()->and(manager()->can('leads.assign'))->toBeTrue();
+});
+
+it('lets a manager add a lead from a Facebook message and keeps the channel for reports', function () {
+    $m = manager();
+    $this->actingAs($m);
+    $project = Project::factory()->published()->create();
+
+    Livewire::test(ListLeads::class)->callAction('addLead', data: ['name' => 'Rafiq', 'phone' => '01712345678', 'channel' => 'facebook_dm', 'project_id' => $project->id, 'campaign' => 'kanchan_dec', 'message' => 'Asked about 66 shares', 'consent' => true])->assertHasNoActionErrors();
+
+    $lead = Lead::where('name', 'Rafiq')->firstOrFail();
+    expect($lead->utm_source)->toBe('facebook')->and($lead->utm_medium)->toBe('page_message')->and($lead->utm_campaign)->toBe('kanchan_dec')
+        ->and($lead->project_id)->toBe($project->id)->and($lead->consent_given_at)->not->toBeNull()
+        ->and(AuditLog::where('event', 'lead.added_manually')->exists())->toBeTrue()
+        ->and($lead->activities()->where('type', 'note')->exists())->toBeTrue();
+});
+
+it('adds to the existing lead when the same number is already in the pipeline', function () {
+    $m = manager();
+    $this->actingAs($m);
+    $first = app(CreateManualLead::class)(['name' => 'Rafiq', 'phone' => '01712345678', 'channel' => 'whatsapp'], $m);
+    $again = app(CreateManualLead::class)(['name' => 'Rafiq K', 'phone' => '+880 1712-345678', 'channel' => 'facebook_dm', 'message' => 'Called again'], $m);
+
+    expect($again->id)->toBe($first->id)->and(Lead::count())->toBe(1)->and($again->fresh()->inquiry_count)->toBeGreaterThan(1);
+});
+
+it('rejects a bad number and hides the add button from agents', function () {
+    $m = manager();
+    expect(fn () => app(CreateManualLead::class)(['name' => 'X', 'phone' => '12345', 'channel' => 'phone'], $m))->toThrow(LeadRuleViolation::class, 'valid');
+    expect(fn () => app(CreateManualLead::class)(['name' => 'X', 'phone' => '01712345678', 'channel' => 'phone'], agent()))->toThrow(LeadRuleViolation::class, 'not allowed');
+
+    $this->actingAs(agent());
+    Livewire::test(ListLeads::class)->assertActionHidden('addLead');
 });

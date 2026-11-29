@@ -2,6 +2,10 @@
 
 Format: newest first; grouped by date/phase. Only significant changes (architecture, behaviour, schema, dependencies, security). Follows "Keep a Changelog" categories: Added / Changed / Fixed / Security / Removed.
 
+## 2026-11-29 (leads and launch safety)
+- CRM: "Add lead" for people who contact the team outside the website (Facebook message/comment, WhatsApp, phone, referral). Records the channel as the lead source so CRM reports group correctly; merges into an existing open lead for the same number; managers only.
+- `pcbd:demo-clear` now keeps a developer that is in use (real project, ERP data or staff accounts), e.g. a demo company renamed to a real one, and demo projects that already hold ERP shares.
+
 ## 2026-11-29 (brand)
 - Brand renamed from "Property Connect BD" to **Ghorbari** (ঘরবাড়ি) in the site, admin panel title, translations and default site name. Domain not yet changed (`pcbd.shafiqul.dev` stays until the owner buys a domain). On the server set `APP_NAME` in `.env` and update Admin → Settings → Site name; legal pages and logo still need the new name/mark.
 
