@@ -58,7 +58,7 @@ async function upload(p, files, collection = 'Gallery image') {
   const pub = await (await b.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
   await pub.goto(B + '/properties/' + slug); ok('property page loads', (await pub.title()).includes('E2E Lakeview'), await pub.title());
   ok('price & specs shown', await pub.getByText('95 Lac').first().isVisible() && await pub.getByText('1,450 sqft').first().isVisible());
-  ok('gallery shows 2 photos', await pub.getByText('2 photos').first().isVisible());
+  ok('gallery shows 2 photos', await pub.getByText('1 / 2 photos').first().isVisible());
   await pub.goto(B + '/properties?q=' + encodeURIComponent('Lakeview Apartment ' + T)); ok('keyword search finds it', await pub.getByText(propTitle).first().isVisible());
   await pub.goto(B + '/properties?beds=3&price_max=10000000&type[]=apartment'); ok('filters include it', await pub.getByText(propTitle).first().isVisible());
   await pub.goto(B + '/properties?beds=5'); ok('filters exclude it', !(await pub.getByText(propTitle).count()));

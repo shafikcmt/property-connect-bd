@@ -114,3 +114,14 @@ it('tells visitors that images of an unfinished project are artist impressions',
     $this->get(route('projects.show', $project->slug))->assertOk()->assertSee('artist’s impressions', false);
     $this->get(route('projects.show', $done->slug))->assertOk()->assertDontSee('artist’s impressions', false);
 });
+
+it('shows project photos as a slider with thumbnails and keeps the full-screen viewer', function () {
+    $img = fn ($p, $n) => Media::create(['mediable_type' => $p->getMorphClass(), 'mediable_id' => $p->id, 'collection' => 'gallery', 'is_private' => false, 'disk' => 'public', 'path' => 'x'.$n, 'filename' => 'x.webp', 'mime' => 'image/webp', 'size' => 1, 'sort_order' => $n]);
+    $project = Project::factory()->published()->create(['status' => 'upcoming']);
+    $img($project, 0);
+    $img($project, 1);
+
+    $this->get("/projects/{$project->slug}")->assertOk()
+        ->assertSee('aria-roledescription="carousel"', false)->assertSee('Show photo 2')->assertSee('Pause slideshow')
+        ->assertSee('open photo gallery')->assertSee('role="dialog"', false);
+});
