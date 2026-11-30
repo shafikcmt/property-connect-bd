@@ -1,9 +1,5 @@
-{{-- Co-branded header for a developer's project landing page. The platform stays visible: this is NOT the developer's own site. --}}
+{{-- Co-branded header for a developer's project landing page. The "marketed by" notice lives in footer-brand. --}}
 <header class="sticky top-0 z-50 border-b border-warm-100 bg-white/95 backdrop-blur-md" x-data="{ open: false }" @keydown.escape.window="open = false">
-    <div class="bg-navy-900 px-4 py-1.5 text-center text-xs text-white/90">
-        {{ __('Marketed by') }} <a href="{{ route('home') }}" class="font-semibold underline underline-offset-2">{{ config('app.name') }}</a>
-        <span aria-hidden="true">·</span> <a href="{{ route('projects.index') }}" class="underline underline-offset-2">{{ __('All projects') }}</a>
-    </div>
     <div class="container-x flex h-16 items-center justify-between gap-4">
         <a href="#top" class="flex min-w-0 items-center gap-3" aria-label="{{ $brand->tr('name') }}">
             <span class="flex h-10 w-12 shrink-0 items-center justify-center overflow-hidden"><x-picture :media="$brand->logo" :alt="$brand->tr('name')" fit="object-contain" sizes="96px" eager /></span>

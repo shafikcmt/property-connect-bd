@@ -26,8 +26,7 @@
     @if ($branded)
         <div id="top" class="border-b border-warm-100 bg-warm-50"><div class="container-x flex flex-wrap items-center justify-between gap-4 py-6">
             <div class="flex items-center gap-4"><span class="flex h-16 w-20 items-center justify-center overflow-hidden rounded-xl border border-warm-100 bg-white p-2"><x-picture :media="$project->developer->logo" :alt="$project->developer->name" fit="object-contain" sizes="160px" /></span>
-                <p class="text-sm text-warm-700">{{ __('A project by') }}<br><a href="{{ route('developers.show', $project->developer->slug) }}" class="font-display text-lg font-semibold text-navy-900 hover:underline">{{ $project->developer->name }}</a></p></div>
-            <p class="max-w-md text-xs text-warm-700">{{ __('Marketed by :site. This is not the developer’s official website.', ['site' => $s->get('general.site_name')]) }}</p></div></div>
+                <p class="text-sm text-warm-700">{{ __('A project by') }}<br><a href="{{ route('developers.show', $project->developer->slug) }}" class="font-display text-lg font-semibold text-navy-900 hover:underline">{{ $project->developer->name }}</a></p></div></div></div>
     @else
         <x-breadcrumbs :items="$crumbs" />
     @endif

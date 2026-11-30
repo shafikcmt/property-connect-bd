@@ -67,7 +67,7 @@ it('renders a co-branded landing page that still says it is marketed by the plat
     withLogo($project->developer);
 
     $this->get("/projects/{$project->slug}")->assertOk()
-        ->assertSee('Marketed by')->assertSee('Nabo Builders')->assertSee('This is not the developer', false)
+        ->assertSee('Marketed by')->assertSee('Nabo Builders')->assertSee('This page is not the developer', false)->assertDontSee('Marketed by :site', false)
         ->assertSee('--color-brand-600: #14532d', false)->assertDontSee('Submit Property');
 });
 
