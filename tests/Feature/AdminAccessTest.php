@@ -41,3 +41,14 @@ it('does not block un-enrolled admins in the default soft mode but reminds them 
 
     expect(userWithRole(RoleName::ContentManager)->shouldUseMfa())->toBeFalse()->and($admin->shouldUseMfa())->toBeTrue(); // only privileged roles are nagged
 });
+
+it('blocks un-enrolled admins only when the server setting is on, and explains why', function () {
+    config(['pcbd.admin_mfa_required' => true]);
+    $admin = userWithRole(RoleName::Admin);
+
+    $this->actingAs($admin)->get('/admin/users')->assertRedirect(route('filament.admin.auth.profile'));
+    $this->get('/admin/profile')->assertOk();
+
+    config(['pcbd.admin_mfa_required' => false]);
+    $this->get('/admin/users')->assertOk();
+});

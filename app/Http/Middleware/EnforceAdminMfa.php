@@ -45,6 +45,12 @@ class EnforceAdminMfa
             return $next($request);
         }
 
+        // Say why they are here: otherwise a blocked user just sees the profile page and cannot tell what is wrong.
+        if ($request->isMethod('GET') && ! $request->headers->has('X-Livewire')) {
+            Notification::make()->danger()->title('2FA is required on this server')
+                ->body('Set up two-factor login below to continue. To make it optional, the server owner sets PCBD_ADMIN_MFA_REQUIRED=false in .env.')->persistent()->send();
+        }
+
         return redirect()->to($profile);
     }
 
