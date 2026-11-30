@@ -114,7 +114,7 @@
 
     {{-- WHY + HOW --}}
     <section class="bg-warm-50 py-16 sm:py-24"><div class="container-x">
-        <x-section-head eyebrow="Why Ghorbari" title="A clearer, calmer way to find property" align="center" />
+        <x-section-head title="A clearer, calmer way to find property" align="center" />
         <ul class="grid gap-6 md:grid-cols-3">
             @foreach ([['badge', 'Verification you can see', 'Verified badges appear only when our team has recorded how and when a listing or developer was checked.'], ['layers', 'Transparent information', 'Prices show whether they are negotiable and when they were last updated. No hidden fine print.'], ['handshake', 'Help at every step', 'From shortlisting to site visits, our team supports buyers, owners and developers.']] as $i => [$ic, $t, $d])
             <li class="reveal rounded-card bg-white p-7" style="--i: {{ $i }}"><span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-600/10 text-brand-700"><x-ic :name="$ic" class="h-6 w-6" /></span><h3 class="mt-5 font-display text-xl font-semibold">{{ __($t) }}</h3><p class="mt-2 text-warm-700">{{ __($d) }}</p></li>

@@ -73,8 +73,7 @@
         <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
             <div class="grid grid-cols-2 gap-3">@if ($phone)<a href="tel:{{ preg_replace('/[^+\d]/', '', $phone) }}" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-input border border-navy-900 text-sm font-semibold hover:bg-navy-50"><x-ic name="phone" class="h-5 w-5" />{{ __('Call') }}</a>@endif
                 @if ($wa)<a href="https://wa.me/{{ $wa }}?text={{ $waText }}" target="_blank" rel="noopener" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-input bg-[#25D366] text-sm font-semibold text-navy-900"><x-ic name="whatsapp" class="h-5 w-5" />WhatsApp</a>@endif</div>
-            <x-inquiry-form :project="$project" title="Request project details" cta="Send inquiry" />
-            <x-visit-form :project="$project" />
+            <x-quick-form :project="$project" />
         </aside>
     </div>
     @if ($properties->isNotEmpty())<section class="bg-warm-50 py-16"><div class="container-x"><x-section-head title="Available in this project" /><div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">@foreach ($properties as $i => $p)<x-property-card :property="$p" :i="$i" />@endforeach</div></div></section>@endif

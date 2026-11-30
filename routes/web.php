@@ -53,6 +53,7 @@ Route::get('/{page}', [PageController::class, 'legal'])->whereIn('page', ['priva
 Route::middleware('throttle:inquiry')->group(function () {
     Route::post('/inquiry', [FormController::class, 'inquiry'])->name('inquiry.store');
     Route::post('/site-visit', [FormController::class, 'siteVisit'])->name('site-visit.store');
+    Route::post('/quick-request', [FormController::class, 'quick'])->name('quick.store');
     Route::post('/requests/{kind}', [FormController::class, 'submitRequest'])->whereIn('kind', ['sell', 'rent-out', 'valuation', 'assistance'])->name('requests.store');
     Route::post('/properties/{slug}/report', [FormController::class, 'report'])->name('properties.report');
     Route::post('/newsletter', [FormController::class, 'newsletter'])->name('newsletter.store');

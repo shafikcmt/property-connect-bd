@@ -21,6 +21,8 @@ use Illuminate\View\View;
 /** Every public form that ends up as a lead (ADR-0007). */
 class FormController extends Controller
 {
+    private const VISIT_THANKS = 'Thank you — we will call you shortly to fix a day for your site visit.';
+
     private const THANKS = 'Thank you — we have received your request and will contact you soon.';
 
     public function inquiry(InquiryRequest $request, CreateLead $create): RedirectResponse
@@ -64,6 +66,23 @@ class FormController extends Controller
         ]);
 
         return back()->with('status', 'Your site visit request has been received. We will confirm the time with you shortly.')->with('form', 'visit');
+    }
+
+    /** The short project form: name, phone and either "I want to visit" or "I want to know more". The day for a visit is agreed by phone. */
+    public function quick(InquiryRequest $request, CreateLead $create): RedirectResponse
+    {
+        if ($request->isBot()) {
+            return back()->with('status', self::THANKS);
+        }
+        $request->validate(['intent' => ['required', Rule::in(['visit', 'info'])], 'project_id' => ['required', 'integer', Rule::exists('projects', 'id')]]);
+        $data = $request->validated();
+        $visit = $request->input('intent') === 'visit';
+        if ($visit) {
+            $data['message'] = 'Wants to visit the site. Agree the day and time by phone.';
+        }
+        $create($visit ? RequestType::SiteVisit : RequestType::ProjectInquiry, $data, $request, ['intent' => $request->input('intent')]);
+
+        return back()->with('status', $visit ? self::VISIT_THANKS : self::THANKS)->with('form', 'quick');
     }
 
     public function form(string $kind): View
