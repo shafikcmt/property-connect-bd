@@ -5,6 +5,7 @@ use App\Filament\Resources\Projects\Pages\EditProject;
 use App\Filament\Resources\Projects\RelationManagers\InstallmentsRelationManager;
 use App\Filament\Resources\Projects\RelationManagers\UpdatesRelationManager;
 use App\Models\Developer;
+use App\Models\Media;
 use App\Models\Project;
 use App\Services\ImageProcessor;
 use App\Support\Color;
@@ -101,4 +102,15 @@ it('renders the instalment and update managers with real rows', function () {
     Livewire::test(InstallmentsRelationManager::class, ['ownerRecord' => $project, 'pageClass' => EditProject::class])->assertSuccessful()->assertCountTableRecords(1);
     Livewire::test(UpdatesRelationManager::class, ['ownerRecord' => $project, 'pageClass' => EditProject::class])->assertSuccessful()->assertCountTableRecords(1);
     $this->get("/admin/projects/{$project->id}/edit")->assertOk();
+});
+
+it('tells visitors that images of an unfinished project are artist impressions', function () {
+    $img = fn ($p) => Media::create(['mediable_type' => $p->getMorphClass(), 'mediable_id' => $p->id, 'collection' => 'gallery', 'is_private' => false, 'disk' => 'public', 'path' => 'x', 'filename' => 'x.webp', 'mime' => 'image/webp', 'size' => 1, 'sort_order' => 0]);
+    $project = Project::factory()->published()->create(['status' => 'upcoming']);
+    $img($project);
+    $done = Project::factory()->published()->create(['status' => 'completed']);
+    $img($done);
+
+    $this->get(route('projects.show', $project->slug))->assertOk()->assertSee('artist’s impressions', false);
+    $this->get(route('projects.show', $done->slug))->assertOk()->assertDontSee('artist’s impressions', false);
 });

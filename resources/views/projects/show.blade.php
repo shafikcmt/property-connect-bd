@@ -31,7 +31,11 @@
     @else
         <x-breadcrumbs :items="$crumbs" />
     @endif
-    <div id="gallery" class="container-x pt-5"><x-gallery :images="$gallery" :title="$project->tr('name')" /></div>
+    <div id="gallery" class="container-x pt-5"><x-gallery :images="$gallery" :title="$project->tr('name')" />
+        @if ($gallery->isNotEmpty() && in_array($project->status->value, ['upcoming', 'ongoing'], true))
+            <p class="mt-2 text-xs text-warm-500">{{ __('Images are artist’s impressions of the planned building and may differ from the final result.') }}</p>
+        @endif
+    </div>
     <div class="container-x mt-8 grid gap-10 pb-28 lg:grid-cols-[1fr_390px] lg:pb-10">
         <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2"><span class="chip {{ $statusColor }}">{{ $project->status->label() }}</span>
