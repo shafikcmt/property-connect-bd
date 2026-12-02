@@ -1,11 +1,14 @@
 <?php
 
 use App\Enums\RoleName;
+use App\Filament\Erp\Resources\DeedBatches\Pages\ViewDeedBatch;
+use App\Filament\Erp\Resources\DeedBatches\RelationManagers\EntriesRelationManager;
 use App\Models\DeedEntry;
 use App\Services\Erp\DeedRegistry;
 use App\Services\Erp\ErpRuleViolation;
 use App\Services\Erp\ShareSale;
 use Database\Seeders\RolesAndPermissionsSeeder;
+use Livewire\Livewire;
 
 beforeEach(function () {
     $this->seed(RolesAndPermissionsSeeder::class);
@@ -73,4 +76,16 @@ it('stops a cancelled sale or another company from touching a deed', function ()
     expect(fn () => $reg->register($batch, 'D-1', 'Office', now(), $other))->toThrow(ErpRuleViolation::class, 'not allowed');
     $sales = erpUser(RoleName::DeveloperSales, $this->dev);
     expect(fn () => $reg->createBatch($this->project, null, $sales))->toThrow(ErpRuleViolation::class, 'not allowed');
+});
+
+it('renders the shareholders list of a registered deed without loading rows one by one', function () {
+    $reg = app(DeedRegistry::class);
+    $batch = $reg->createBatch($this->project, null, $this->owner);
+    $reg->addHoldings($batch, $this->holdings->take(2)->pluck('id')->all(), $this->owner);
+    $reg->register($batch, 'D-77', 'Office', now()->subDay(), $this->owner);
+
+    $this->actingAs($this->owner);
+    erpPanel();
+    Livewire::test(EntriesRelationManager::class, ['ownerRecord' => $batch, 'pageClass' => ViewDeedBatch::class])
+        ->assertSuccessful()->assertCountTableRecords(2)->assertTableActionVisible('mutation', DeedEntry::first())->assertTableActionHidden('remove', DeedEntry::first());
 });
