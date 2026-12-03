@@ -39,6 +39,6 @@
     </div>
     <div class="border-t border-white/10"><div class="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-warm-300 sm:flex-row">
         <p>© {{ date('Y') }} {{ $s->get('general.site_name') }}. {{ __('All rights reserved.') }}</p>
-        <ul class="flex flex-wrap gap-x-5 gap-y-1"><li><a class="hover:text-white" href="{{ route('legal', 'privacy-policy') }}">{{ __('Privacy Policy') }}</a></li><li><a class="hover:text-white" href="{{ route('legal', 'terms-and-conditions') }}">{{ __('Terms & Conditions') }}</a></li><li><a class="hover:text-white" href="{{ route('legal', 'cookie-policy') }}">{{ __('Cookie Policy') }}</a></li><li><a class="hover:text-white" href="{{ route('legal', 'disclaimer') }}">{{ __('Disclaimer') }}</a></li></ul>
+        <ul class="flex flex-wrap gap-x-5 gap-y-1"><li><a class="hover:text-white" href="{{ route('legal', 'privacy-policy') }}">{{ __('Privacy Policy') }}</a></li><li><a class="hover:text-white" href="{{ route('legal', 'terms-and-conditions') }}">{{ __('Terms & Conditions') }}</a></li><li><a class="hover:text-white" href="{{ route('legal', 'cookie-policy') }}">{{ __('Cookie Policy') }}</a></li>@if (\App\Support\Tracking::enabled())<li><button type="button" x-data class="hover:text-white" @click="$dispatch('open-consent')">{{ __('Cookie settings') }}</button></li>@endif<li><a class="hover:text-white" href="{{ route('legal', 'disclaimer') }}">{{ __('Disclaimer') }}</a></li></ul>
     </div></div>
 </footer>

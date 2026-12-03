@@ -32,6 +32,7 @@ Route::get('/properties/{slug}', [PropertyController::class, 'show'])->name('pro
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
 Route::get('/projects/{status}', [ProjectController::class, 'index'])->whereIn('status', ['upcoming', 'ongoing', 'ready', 'completed'])->name('projects.status');
 Route::get('/projects/{slug}', [ProjectController::class, 'show'])->name('projects.show');
+Route::get('/c/{slug}', [ProjectController::class, 'campaign'])->name('projects.campaign');
 Route::get('/developers', [DeveloperController::class, 'index'])->name('developers.index');
 Route::get('/developers/{slug}', [DeveloperController::class, 'show'])->name('developers.show');
 Route::get('/locations', [LocationController::class, 'index'])->name('locations.index');

@@ -9,6 +9,7 @@
     <p class="mt-1 text-sm text-warm-700">{{ __('Leave your number and we will call you.') }}</p>
     @if (session('form') === 'quick')
         <div class="mt-4 rounded-input border border-brand-600 bg-brand-600/5 p-4 text-sm text-navy-900" role="status"><x-ic name="check" class="mr-1 inline h-5 w-5 text-brand-600" />{{ __(session('status')) }}</div>
+        @include('partials.track-event', ['event' => 'Lead', 'params' => ['content_name' => $project->name, 'content_category' => session('intent', 'info')]])
     @else
         @php $user = auth()->user(); @endphp
         <form method="POST" action="{{ route('quick.store') }}" class="mt-4 space-y-4" @submit="busy = true">

@@ -30,6 +30,7 @@
     @else
         <x-breadcrumbs :items="$crumbs" />
     @endif
+    @include('partials.track-event', ['event' => 'ViewContent', 'params' => ['content_name' => $project->name, 'content_type' => 'project']])
     <div id="gallery" class="container-x pt-5"><x-gallery :images="$gallery" :title="$project->tr('name')" />
         @if ($gallery->isNotEmpty() && in_array($project->status->value, ['upcoming', 'ongoing'], true))
             <p class="mt-2 text-xs text-warm-500">{{ __('Images are artist’s impressions of the planned building and may differ from the final result.') }}</p>

@@ -2,6 +2,10 @@
 
 Format: newest first; grouped by date/phase. Only significant changes (architecture, behaviour, schema, dependencies, security). Follows "Keep a Changelog" categories: Added / Changed / Fixed / Security / Removed.
 
+## 2026-12-03 (marketing)
+- Campaign page `/c/{slug}` for ads, consent-gated Meta Pixel and GA4 with a cookie banner, Meta domain-verification setting, "Ad link" helper in Admin → Projects, cookie policy updated (ADR-0021, docs/28).
+- Security: Filament 5.12.4, Laravel 13.45.0, Livewire 4.4.11 (13 advisories). Deed page list now loads its batch in one query.
+
 ## 2026-11-29 (leads and launch safety)
 - CRM: "Add lead" for people who contact the team outside the website (Facebook message/comment, WhatsApp, phone, referral). Records the channel as the lead source so CRM reports group correctly; merges into an existing open lead for the same number; managers only.
 - `pcbd:demo-clear` now keeps a developer that is in use (real project, ERP data or staff accounts), e.g. a demo company renamed to a real one, and demo projects that already hold ERP shares.

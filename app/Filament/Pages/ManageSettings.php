@@ -72,7 +72,10 @@ class ManageSettings extends Page
             ]),
             Section::make(__('Analytics (loaded only after cookie consent)'))->columns(2)->schema([
                 TextInput::make(self::field('analytics.ga4_id'))->label('GA4 measurement ID')->maxLength(30)->regex('/^G-[A-Z0-9]+$/'),
-                TextInput::make(self::field('analytics.meta_pixel_id'))->label('Meta Pixel ID')->maxLength(30)->regex('/^[0-9]+$/'),
+                TextInput::make(self::field('analytics.meta_pixel_id'))->label('Meta Pixel ID')->maxLength(30)->regex('/^[0-9]{5,20}$/')
+                    ->helperText(__('Digits only, from Meta Events Manager. Turns on the cookie banner; the Pixel loads only after a visitor accepts.')),
+                TextInput::make(self::field('analytics.meta_domain_verification'))->label(__('Meta domain verification code'))->maxLength(64)->regex('/^[A-Za-z0-9]{10,64}$/')
+                    ->helperText(__('Only the code from the Meta "meta-tag" option (letters and digits), not the whole tag.')),
             ]),
             Section::make(__('SEO & operations'))->columns(2)->schema([
                 Textarea::make(self::field('seo.default_description'))->label(__('Default meta description'))->rows(2)->maxLength(160),

@@ -5,6 +5,7 @@
     @if ($name)<p class="mt-1 text-sm text-warm-700">{{ __('About') }}: <span class="font-medium text-navy-900">{{ $name }}</span></p>@endif
     @if (session('form') === 'inquiry')
         <div class="mt-4 rounded-input border border-brand-600 bg-brand-600/5 p-4 text-sm text-navy-900" role="status"><x-ic name="check" class="mr-1 inline h-5 w-5 text-brand-600" />{{ session('status') }}</div>
+        @include('partials.track-event', ['event' => 'Lead', 'params' => ['content_category' => 'inquiry']])
     @else
         <form method="POST" action="{{ route('inquiry.store') }}" class="mt-4" x-data="{ busy: false }" @submit="busy = true">
             @csrf

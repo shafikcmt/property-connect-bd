@@ -16,6 +16,7 @@
             <li><a class="hover:text-white" href="{{ route('legal', 'privacy-policy') }}">{{ __('Privacy policy') }}</a></li>
             <li><a class="hover:text-white" href="{{ route('legal', 'terms-and-conditions') }}">{{ __('Terms') }}</a></li>
             <li><a class="hover:text-white" href="{{ route('legal', 'disclaimer') }}">{{ __('Disclaimer') }}</a></li>
+            @if (\App\Support\Tracking::enabled())<li><button type="button" x-data class="hover:text-white" @click="$dispatch('open-consent')">{{ __('Cookie settings') }}</button></li>@endif
         </ul></nav>
     </div>
     <p class="border-t border-white/10 py-4 text-center text-xs text-warm-300">© {{ date('Y') }} {{ $s->get('general.site_name') }}</p>

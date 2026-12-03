@@ -82,7 +82,7 @@ class FormController extends Controller
         }
         $create($visit ? RequestType::SiteVisit : RequestType::ProjectInquiry, $data, $request, ['intent' => $request->input('intent')]);
 
-        return back()->with('status', $visit ? self::VISIT_THANKS : self::THANKS)->with('form', 'quick');
+        return back()->with('status', $visit ? self::VISIT_THANKS : self::THANKS)->with('form', 'quick')->with('intent', $visit ? 'site_visit' : 'info');
     }
 
     public function form(string $kind): View

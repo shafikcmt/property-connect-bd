@@ -1,6 +1,8 @@
 import Alpine from 'alpinejs';
+import consent from './consent.js';
 
 window.Alpine = Alpine;
+Alpine.data('consent', consent);
 
 const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content;
 const post = (url) => fetch(url, { method: 'POST', headers: { 'X-CSRF-TOKEN': csrf(), Accept: 'application/json' }, credentials: 'same-origin' });

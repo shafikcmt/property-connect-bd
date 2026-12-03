@@ -693,5 +693,14 @@
  "Thank you — we have received your request and will contact you soon.": "ধন্যবাদ! আপনার অনুরোধ পেয়েছি, শিগগিরই যোগাযোগ করব।",
  "Pause slideshow": "স্লাইডশো থামান",
  "Play slideshow": "স্লাইডশো চালান",
- "Show photo :n": "ছবি :n দেখুন"
+ "Show photo :n": "ছবি :n দেখুন",
+ "Cookies": "কুকি",
+ "We use cookies to see how the site is used and to measure our advertising. Essential cookies are always on; the others load only if you accept.": "সাইট কীভাবে ব্যবহৃত হয় এবং আমাদের বিজ্ঞাপন কতটা কাজ করছে, তা বোঝার জন্য আমরা কুকি ব্যবহার করি। অপরিহার্য কুকি সবসময় চালু থাকে, বাকিগুলো আপনি সম্মত হলেই লোড হয়।",
+ "Accept": "সম্মত",
+ "Decline": "অসম্মত",
+ "Cookie settings": "কুকি সেটিংস",
+ "Full project page": "পুরো প্রজেক্ট পেজ",
+ "Meta domain verification code": "Meta ডোমেইন যাচাইয়ের কোড",
+ "Digits only, from Meta Events Manager. Turns on the cookie banner; the Pixel loads only after a visitor accepts.": "শুধু সংখ্যা, Meta Events Manager থেকে। এটি দিলে কুকি ব্যানার চালু হয়; দর্শক সম্মত হলেই Pixel লোড হয়।",
+ "Only the code from the Meta \"meta-tag\" option (letters and digits), not the whole tag.": "Meta-র \"meta-tag\" অপশন থেকে শুধু কোডটি (অক্ষর ও সংখ্যা), পুরো ট্যাগ নয়।"
 }

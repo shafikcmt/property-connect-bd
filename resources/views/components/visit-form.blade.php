@@ -4,6 +4,7 @@
     <p class="mt-1 text-sm text-warm-700">{{ __('Pick a preferred day and time. We will confirm the final schedule with you.') }}</p>
     @if (session('form') === 'visit')
         <div class="mt-4 rounded-input border border-brand-600 bg-brand-600/5 p-4 text-sm text-navy-900" role="status"><x-ic name="check" class="mr-1 inline h-5 w-5 text-brand-600" />{{ session('status') }}</div>
+        @include('partials.track-event', ['event' => 'Lead', 'params' => ['content_category' => 'visit']])
     @else
         <form method="POST" action="{{ route('site-visit.store') }}" class="mt-4">
             @csrf

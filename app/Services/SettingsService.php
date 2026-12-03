@@ -29,6 +29,7 @@ class SettingsService
         'social.linkedin' => [null, true],
         'analytics.ga4_id' => [null, true],
         'analytics.meta_pixel_id' => [null, true],
+        'analytics.meta_domain_verification' => [null, true],
         'seo.default_description' => [null, true],
         'leads.sla_minutes' => [30, false],
         'leads.notify_email' => [null, false],

@@ -57,4 +57,16 @@ class ProjectController extends Controller
 
         return view('projects.show', compact('project', 'availability', 'similar', 'properties'));
     }
+
+    /** Ad landing page for a project: same facts, one action, not indexed. */
+    public function campaign(string $slug)
+    {
+        $found = $this->resolveSlug(Project::query()->published(), $slug, 'projects.campaign');
+        if (! $found instanceof Project) {
+            return $found;
+        }
+        $project = $found->load(['developer.logo', 'location.parent.parent', 'amenities', 'unitTypes', 'media', 'installments']);
+
+        return view('projects.campaign', compact('project'));
+    }
 }
