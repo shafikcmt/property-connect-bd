@@ -727,5 +727,8 @@
  "Jummah Prayer Break": "জুমার নামাজের বিরতি",
  "no appointments. Booking resumes from 2:00 PM.": "কোনো অ্যাপয়েন্টমেন্ট নেই। দুপুর ২:০০টা থেকে আবার বুকিং শুরু।",
  "Video": "ভিডিও",
- "Videos": "ভিডিও"
+ "Videos": "ভিডিও",
+ "Play video": "ভিডিও চালান",
+ "Plays from :provider when you press play.": "প্লে চাপলে :provider থেকে চলবে।",
+ "Open on :provider": ":provider-এ খুলুন"
 }

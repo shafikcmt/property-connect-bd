@@ -36,6 +36,7 @@ class SecurityHeaders
                 "style-src 'self' 'unsafe-inline'",
                 "img-src 'self' data:".($tracking ? ' https://www.facebook.com https://www.google-analytics.com https://*.google-analytics.com' : ''),
                 "font-src 'self'",
+                'frame-src https://www.youtube-nocookie.com https://player.vimeo.com',
                 "connect-src 'self'".($tracking ? ' https://www.facebook.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com' : ''),
                 "frame-ancestors 'self'", "base-uri 'self'", "form-action 'self'", "object-src 'none'",
             ]));
