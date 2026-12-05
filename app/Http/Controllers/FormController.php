@@ -6,12 +6,15 @@ namespace App\Http\Controllers;
 
 use App\Actions\CreateLead;
 use App\Enums\RequestType;
+use App\Enums\SiteVisitStatus;
 use App\Http\Requests\InquiryRequest;
 use App\Models\NewsletterSubscriber;
 use App\Models\Property;
 use App\Models\PropertyReport;
 use App\Models\PropertyType;
 use App\Models\SiteVisit;
+use App\Support\Phone;
+use App\Support\VisitSchedule;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -21,7 +24,7 @@ use Illuminate\View\View;
 /** Every public form that ends up as a lead (ADR-0007). */
 class FormController extends Controller
 {
-    private const VISIT_THANKS = 'Thank you — we will call you shortly to fix a day for your site visit.';
+    private const VISIT_THANKS = 'Thank you — we have your site visit request. We will call you to confirm the day and time.';
 
     private const THANKS = 'Thank you — we have received your request and will contact you soon.';
 
@@ -76,13 +79,35 @@ class FormController extends Controller
         }
         $request->validate(['intent' => ['required', Rule::in(['visit', 'info'])], 'project_id' => ['required', 'integer', Rule::exists('projects', 'id')]]);
         $data = $request->validated();
-        $visit = $request->input('intent') === 'visit';
-        if ($visit) {
-            $data['message'] = 'Wants to visit the site. Agree the day and time by phone.';
-        }
-        $create($visit ? RequestType::SiteVisit : RequestType::ProjectInquiry, $data, $request, ['intent' => $request->input('intent')]);
+        if ($request->input('intent') !== 'visit') {
+            $create(RequestType::ProjectInquiry, $data, $request, ['intent' => 'info']);
 
-        return back()->with('status', $visit ? self::VISIT_THANKS : self::THANKS)->with('form', 'quick')->with('intent', $visit ? 'site_visit' : 'info');
+            return back()->with('status', self::THANKS)->with('form', 'quick')->with('intent', 'info');
+        }
+
+        // A visit asks for one of the upcoming Fridays, a fixed time slot and a party size (never the lunch break).
+        $visit = $request->validate([
+            'preferred_date' => ['required', 'date_format:Y-m-d', fn ($a, $v, $fail) => VisitSchedule::isBookableDate((string) $v) ?: $fail(__('Please choose an upcoming Friday.'))],
+            'preferred_window' => ['required', Rule::in(array_keys(VisitSchedule::SLOTS))],
+            'visitor_count' => ['required', 'integer', Rule::in(array_keys(VisitSchedule::VISITORS))],
+        ]);
+        $phone = Phone::normalize((string) $data['phone']) ?? $data['phone'];
+        $already = SiteVisit::query()->where('project_id', $data['project_id'])->whereDate('preferred_date', $visit['preferred_date'])
+            ->whereNotIn('status', [SiteVisitStatus::Cancelled->value, SiteVisitStatus::NoShow->value])
+            ->whereHas('lead', fn ($l) => $l->where('phone', $phone))->exists();
+        if ($already) {
+            return back()->with('status', self::VISIT_THANKS)->with('form', 'quick')->with('intent', 'site_visit');
+        }
+
+        $note = trim((string) ($data['message'] ?? ''));
+        $data['message'] = 'Site visit: '.$visit['preferred_date'].', '.$visit['preferred_window'].', '.$visit['visitor_count'].($visit['visitor_count'] === '4' ? '+' : '').' visitor(s).'.($note !== '' ? " Note: {$note}" : '');
+        $lead = $create(RequestType::SiteVisit, $data, $request, ['intent' => 'visit', 'preferred_date' => $visit['preferred_date'], 'window' => $visit['preferred_window'], 'visitors' => (int) $visit['visitor_count']]);
+        SiteVisit::create([
+            'lead_id' => $lead->id, 'user_id' => $request->user()?->id, 'project_id' => $data['project_id'], 'preferred_date' => $visit['preferred_date'],
+            'preferred_window' => $visit['preferred_window'], 'visitor_count' => (int) $visit['visitor_count'], 'notes' => $note !== '' ? $note : null,
+        ]);
+
+        return back()->with('status', self::VISIT_THANKS)->with('form', 'quick')->with('intent', 'site_visit');
     }
 
     public function form(string $kind): View

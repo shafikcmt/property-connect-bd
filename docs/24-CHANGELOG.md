@@ -2,6 +2,11 @@
 
 Format: newest first; grouped by date/phase. Only significant changes (architecture, behaviour, schema, dependencies, security). Follows "Keep a Changelog" categories: Added / Changed / Fixed / Security / Removed.
 
+## 2026-12-05 (site-visit booking)
+- Project-page form: choosing "I want to visit the site" now shows an upcoming-Friday date (next 8 Fridays, Bangladesh time), a time slot (Morning 10:00 AM – 12:40 PM, Afternoon 2:00 PM – 5:00 PM), number of visitors (1/2/3/4+) and an optional message. The 12:40 PM – 2:00 PM "Jummah Prayer Break" is shown on the form and never bookable. Existing fields, consent, honeypot, throttle and WhatsApp links unchanged. Rules live in `App\Support\VisitSchedule` and are re-checked on the server.
+- Each request saves a `site_visits` row linked to the project and lead (new column `visitor_count`, CHECK 1–4); same phone + project + Friday does not create a second visit.
+- Admin → Site visits: statuses shown as Pending / Confirmed / Visited / Cancelled (stored values unchanged), visitor count and buyer note columns, filters for status, project and visit date range. Status changes still go through `SiteVisitWorkflow` (audited). The property-page visit form is unchanged.
+
 ## 2026-12-03 (marketing)
 - Campaign page `/c/{slug}` for ads, consent-gated Meta Pixel and GA4 with a cookie banner, Meta domain-verification setting, "Ad link" helper in Admin → Projects, cookie policy updated (ADR-0021, docs/28).
 - Security: Filament 5.12.4, Laravel 13.45.0, Livewire 4.4.11 (13 advisories). Deed page list now loads its batch in one query.

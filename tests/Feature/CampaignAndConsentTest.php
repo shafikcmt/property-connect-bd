@@ -4,6 +4,7 @@ use App\Enums\RoleName;
 use App\Filament\Resources\Projects\Pages\EditProject;
 use App\Models\Project;
 use App\Services\SettingsService;
+use App\Support\VisitSchedule;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Livewire\Livewire;
 
@@ -72,7 +73,7 @@ it('marks a successful enquiry as a Lead event without sending personal data', f
     $this->withoutMiddleware(PreventRequestForgery::class);
 
     $res = $this->from(route('projects.campaign', $this->project->slug))->followingRedirects()->post(route('quick.store'), [
-        'project_id' => $this->project->id, 'name' => 'Rafiq Hasan', 'phone' => '01712345678', 'consent' => '1', 'intent' => 'visit', '_t' => now()->subMinute()->timestamp,
+        'project_id' => $this->project->id, 'name' => 'Rafiq Hasan', 'phone' => '01712345678', 'consent' => '1', 'intent' => 'visit', 'preferred_date' => VisitSchedule::fridays()[0], 'preferred_window' => 'morning', 'visitor_count' => '2', '_t' => now()->subMinute()->timestamp,
     ]);
 
     $html = $res->getContent();

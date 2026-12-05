@@ -104,7 +104,7 @@ it('computes the CRM numbers from recorded data only', function () {
     expect($r['total'])->toBe(4)->and($r['repeat'])->toBe(2)->and($r['response']['responded'])->toBe(3)->and($r['response']['waiting'])->toBe(1)
         ->and(round($r['response']['median_minutes']))->toBe(20.0)->and($r['response']['within_sla'])->toBe(2)
         ->and($r['funnel']['Contacted'])->toBe(3)->and($r['funnel']['Qualified'])->toBe(1)->and($r['funnel']['Converted'])->toBe(1)
-        ->and($r['visits']['Completed'])->toBe(1)->and($r['visits']['Requested'])->toBe(1)->and($r['visit_leads'])->toBe(1)
+        ->and($r['visits']['Visited'])->toBe(1)->and($r['visits']['Pending'])->toBe(1)->and($r['visit_leads'])->toBe(1)
         ->and($r['lost'])->toBe(['bought elsewhere' => 1])
         ->and(collect($r['sources'])->firstWhere('source', 'facebook')['leads'])->toBe(3)->and(collect($r['sources'])->firstWhere('source', 'direct')['leads'])->toBe(1)
         ->and(collect($r['agents'])->first()['assigned'])->toBe(2)->and(collect($r['agents'])->first()['converted'])->toBe(1)

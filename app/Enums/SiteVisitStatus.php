@@ -15,7 +15,10 @@ enum SiteVisitStatus: string
 
     public function label(): string
     {
-        return __(ucwords(str_replace('_', ' ', $this->value)));
+        // Staff-facing names: the stored value stays "requested"/"completed" so history and reports keep working.
+        return __(match ($this) {
+            self::Requested => 'Pending', self::Completed => 'Visited', default => ucwords(str_replace('_', ' ', $this->value)),
+        });
     }
 
     public function color(): string
