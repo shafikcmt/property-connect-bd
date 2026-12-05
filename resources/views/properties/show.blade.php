@@ -73,7 +73,7 @@
                 @if ($property->latitude && $property->longitude)<p class="mt-3"><a class="inline-flex items-center gap-2 font-semibold text-brand-700 hover:underline" rel="noopener" target="_blank" href="https://www.openstreetmap.org/?mlat={{ $property->latitude }}&mlon={{ $property->longitude }}#map=16/{{ $property->latitude }}/{{ $property->longitude }}"><x-ic name="map" class="h-5 w-5" />{{ __('View on map') }}</a></p>@endif
             </section>
 
-            @if ($property->video_url && preg_match('~^https://(www\.)?(youtube\.com|youtu\.be|vimeo\.com)/~', $property->video_url))<p class="mt-8"><a class="inline-flex items-center gap-2 font-semibold text-brand-700 hover:underline" href="{{ $property->video_url }}" target="_blank" rel="noopener noreferrer"><x-ic name="camera" class="h-5 w-5" />{{ __('Watch video tour') }}</a></p>@endif
+            @include('partials.video-player', ['model' => $property])
 
             @if ($property->developer || $property->project)
             <section class="mt-10 rounded-card border border-warm-100 bg-warm-50 p-6"><h2 class="font-display text-xl font-semibold">{{ __('Developer & project') }}</h2>

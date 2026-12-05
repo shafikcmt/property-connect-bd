@@ -19,7 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['developer_id', 'location_id', 'name', 'slug', 'summary', 'description', 'status', 'construction_progress', 'total_floors', 'total_units', 'handover_on', 'address', 'latitude', 'longitude', 'price_from', 'price_to', 'price_verified', 'payment_plan', 'video_url', 'available_units_verified', 'seo_title', 'seo_description',
+#[Fillable(['developer_id', 'location_id', 'name', 'slug', 'summary', 'description', 'status', 'construction_progress', 'total_floors', 'total_units', 'handover_on', 'address', 'latitude', 'longitude', 'price_from', 'price_to', 'price_verified', 'payment_plan', 'video_url', 'videos', 'available_units_verified', 'seo_title', 'seo_description',
     'name_bn', 'summary_bn', 'description_bn', 'payment_plan_bn',
     'is_share_project', 'total_shares', 'sold_shares', 'registered_shares', 'price_per_share', 'land_area_shatangsho', 'buildings_count', 'shares_verified', 'branded_landing'])]
 class Project extends Model
@@ -29,7 +29,7 @@ class Project extends Model
     protected function casts(): array
     {
         return [
-            'status' => ProjectStatus::class, 'publish_status' => PublishStatus::class,
+            'videos' => 'array', 'status' => ProjectStatus::class, 'publish_status' => PublishStatus::class,
             'handover_on' => 'date', 'published_at' => 'datetime', 'verified_at' => 'datetime', 'featured_until' => 'datetime',
             'is_verified' => 'boolean', 'is_featured' => 'boolean', 'price_verified' => 'boolean', 'available_units_verified' => 'boolean',
             'price_from' => 'decimal:2', 'price_to' => 'decimal:2',
@@ -129,5 +129,18 @@ class Project extends Model
         $dev = $this->developer;
 
         return $this->branded_landing && $dev && $dev->publish_status === PublishStatus::Published && $dev->logo !== null;
+    }
+
+    /**
+     * Videos to show: the uploaded list, or the old single link when the list was never filled in.
+     *
+     * @return array<int, array{title: ?string, url: ?string, file: ?string}>
+     */
+    public function videoItems(): array
+    {
+        $items = collect($this->videos ?? [])->map(fn ($v) => ['title' => $v['title'] ?? null, 'url' => $v['url'] ?? null, 'file' => $v['file'] ?? null])
+            ->filter(fn ($v) => $v['url'] || $v['file'])->values()->all();
+
+        return $items ?: ($this->video_url ? [['title' => null, 'url' => $this->video_url, 'file' => null]] : []);
     }
 }

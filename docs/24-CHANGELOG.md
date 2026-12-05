@@ -5,6 +5,8 @@ Format: newest first; grouped by date/phase. Only significant changes (architect
 ## 2026-12-05 (site-visit booking)
 - Project-page form: choosing "I want to visit the site" now shows an upcoming-Friday date (next 8 Fridays, Bangladesh time), a time slot (Morning 10:00 AM – 12:40 PM, Afternoon 2:00 PM – 5:00 PM), number of visitors (1/2/3/4+) and an optional message. The 12:40 PM – 2:00 PM "Jummah Prayer Break" is shown on the form and never bookable. Existing fields, consent, honeypot, throttle and WhatsApp links unchanged. Rules live in `App\Support\VisitSchedule` and are re-checked on the server.
 - Each request saves a `site_visits` row linked to the project and lead (new column `visitor_count`, CHECK 1–4); same phone + project + Friday does not create a second visit.
+- Videos: projects and properties can now carry several videos (admin "Amenities & media" → Videos): each a YouTube/Vimeo link and/or an uploaded MP4/WebM (up to 90 MB, public disk, inline player). The old single link keeps working. Upload limits raised in `deploy/php.ini`, `deploy/nginx.conf` and `config/livewire.php`.
+- Default language of the public site is now Bangla (`PCBD_DEFAULT_LOCALE`, visitors can still switch); the project form opens on "I want to visit the site".
 - Admin → Site visits: statuses shown as Pending / Confirmed / Visited / Cancelled (stored values unchanged), visitor count and buyer note columns, filters for status, project and visit date range. Status changes still go through `SiteVisitWorkflow` (audited). The property-page visit form is unchanged.
 
 ## 2026-12-03 (marketing)

@@ -86,3 +86,7 @@ it('ignores bots that fill the hidden field', function () {
     $this->post(route('quick.store'), $this->base + ['intent' => 'info', 'website' => 'spam.example'])->assertRedirect();
     expect(Lead::count())->toBe(0);
 });
+
+it('opens the project form on "I want to visit the site" by default', function () {
+    $this->get("/projects/{$this->project->slug}")->assertOk()->assertSee("intent: 'visit'", false);
+});

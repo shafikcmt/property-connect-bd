@@ -64,11 +64,11 @@
             @if ($project->amenities->isNotEmpty())<section class="mt-10"><h2 class="font-display text-2xl font-semibold">{{ __('Amenities') }}</h2><ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">@foreach ($project->amenities as $a)<li class="flex items-center gap-2.5 text-warm-700"><x-ic name="check" class="h-5 w-5 text-brand-600" />{{ $a->displayName() }}</li>@endforeach</ul></section>@endif
             @if ($plans->isNotEmpty())<section class="mt-10"><h2 class="font-display text-2xl font-semibold">{{ __('Floor plans') }}</h2><div class="mt-4 grid gap-4 sm:grid-cols-2">@foreach ($plans as $pl)<a href="{{ $pl->url(1600) }}" target="_blank" rel="noopener" class="zoom-wrap block overflow-hidden rounded-card border border-warm-100 bg-white p-2"><x-picture :media="$pl" :alt="__('Floor plan')" fit="object-contain" sizes="50vw" /></a>@endforeach</div></section>@endif
             @if ($project->tr('payment_plan'))<section id="plan" class="mt-10"><h2 class="font-display text-2xl font-semibold">{{ __('Payment plan') }}</h2><p class="prose-pc mt-3 whitespace-pre-line">{{ $project->tr('payment_plan') }}</p></section>@endif
+            @include('partials.video-player', ['model' => $project])
             @include('projects.partials.installments')
             @include('projects.partials.updates')
             @include('projects.partials.risk-note')
             <p class="mt-8 flex flex-wrap gap-4">@if ($brochure)<a class="inline-flex items-center gap-2 font-semibold text-brand-700 hover:underline" href="{{ $brochure->url() }}" target="_blank" rel="noopener"><x-ic name="doc" class="h-5 w-5" />{{ __('Download brochure') }}</a>@endif
-                @if ($project->video_url && preg_match('~^https://(www\.)?(youtube\.com|youtu\.be|vimeo\.com)/~', $project->video_url))<a class="inline-flex items-center gap-2 font-semibold text-brand-700 hover:underline" href="{{ $project->video_url }}" target="_blank" rel="noopener noreferrer"><x-ic name="camera" class="h-5 w-5" />{{ __('Watch video') }}</a>@endif
                 @if ($project->latitude && $project->longitude)<a class="inline-flex items-center gap-2 font-semibold text-brand-700 hover:underline" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat={{ $project->latitude }}&mlon={{ $project->longitude }}#map=16/{{ $project->latitude }}/{{ $project->longitude }}"><x-ic name="map" class="h-5 w-5" />{{ __('View on map') }}</a>@endif</p>
         </div>
         <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">

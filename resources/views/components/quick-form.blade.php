@@ -2,7 +2,7 @@
 {{-- One short form for project pages: name, phone, and whether they want a site visit or just details. Visit-only fields (Friday, slot, visitors, note) appear when "visit" is chosen. --}}
 <span id="visit" class="sr-only"></span>
 <section id="inquiry" class="rounded-card border border-warm-100 bg-white p-6 shadow-sm" aria-labelledby="quick-title"
-    x-data="{ intent: '{{ old('intent', 'info') }}', busy: false }"
+    x-data="{ intent: '{{ old('intent', 'visit') }}', busy: false }"
     x-init="if (location.hash === '#visit') intent = 'visit'"
     @hashchange.window="if (location.hash === '#visit') intent = 'visit'; else if (location.hash === '#inquiry') intent = 'info'">
     <h2 id="quick-title" class="font-display text-xl font-semibold">{{ __('Interested in this project?') }}</h2>

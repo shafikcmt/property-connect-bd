@@ -24,6 +24,8 @@ use Filament\Actions\EditAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
@@ -102,7 +104,13 @@ class PropertyResource extends Resource
                 Tab::make('Amenities & nearby')->icon('heroicon-o-sparkles')->schema([
                     CheckboxList::make('amenities')->relationship('amenities', 'name')->columns(3)->searchable(),
                     TagsInput::make('nearby')->label('Nearby facilities')->placeholder('e.g. Gulshan Circle 1 — 400 m')->helperText('Only verified distances.'),
-                    TextInput::make('video_url')->url()->maxLength(255)->helperText('YouTube or Vimeo link.'),
+                    Repeater::make('videos')->label('Videos')->addActionLabel('Add another video')->collapsible()->itemLabel(fn (array $state) => $state['title'] ?: ($state['url'] ?: 'Video'))->columnSpanFull()->defaultItems(0)
+                        ->helperText('Add as many as you need: a YouTube/Vimeo link, an uploaded MP4/WebM (up to 90 MB), or both for the same video.')
+                        ->schema([
+                            TextInput::make('title')->label('Title (optional)')->maxLength(120),
+                            TextInput::make('url')->label('Video link (YouTube or Vimeo)')->url()->maxLength(255)->regex('~^https://(www\.)?(youtube\.com|youtu\.be|vimeo\.com)/~')->validationMessages(['regex' => 'Use a YouTube or Vimeo https link.'])->requiredWithout('file'),
+                            FileUpload::make('file')->label('Video file (upload)')->disk('public')->directory('videos')->visibility('public')->acceptedFileTypes(['video/mp4', 'video/webm'])->maxSize(90 * 1024)->deletable()->requiredWithout('url'),
+                        ]),
                 ]),
                 Tab::make('Map')->icon('heroicon-o-map-pin')->columns(2)->schema([
                     TextInput::make('latitude')->numeric()->minValue(-90)->maxValue(90),
